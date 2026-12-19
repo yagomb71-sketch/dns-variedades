@@ -68,26 +68,22 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 </div></section>
 
 <style>
-.mos{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.mos button{border:0;padding:22px 24px;min-height:88px;border-radius:var(--r);background:var(--f);text-align:left;transition:background .15s,color .15s}
-.mos b{font-size:clamp(18px,1.9vw,24px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
-.mos button:hover,.mos button:active{background:var(--az);color:#fff}
-@media(max-width:760px){.mos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mos button{padding:16px 18px;min-height:72px;border-radius:20px}}
-.mais{margin-top:30px;color:var(--tx)}
-.chs,.fil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px calc(50% - 50vw) 0;padding:4px max(16px,50vw - 640px) 6px}
-.chs a,.fil button{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:0;border-radius:99px;background:var(--f);text-decoration:none;font-weight:500;transition:background .15s}
-.chs a:hover,.fil button:hover{background:var(--l)}
+.ch{display:flex;justify-content:space-between;align-items:end}.se{display:none;gap:8px}
+.se button{width:44px;height:44px;border:0;border-radius:50%;background:var(--f);display:grid;place-items:center}.se button:hover{background:var(--l)}
+@media(hover:hover) and (pointer:fine){.se{display:flex}}
+.fil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px calc(50% - 50vw) 0;padding:4px max(16px,50vw - 640px) 6px;cursor:grab;user-select:none;-webkit-user-select:none}
+.fil::-webkit-scrollbar{display:none}.fil.ar{cursor:grabbing}.fil.ar button{pointer-events:none}
+.fil button{flex:none;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--f);font-weight:500;transition:background .15s,color .15s}
+.fil button:hover{background:var(--l)}.fil button[aria-pressed=true]{background:var(--ink);color:#fff}
+#produtos{padding-top:clamp(32px,4vw,48px)}
 </style>
-<section><div class="w"><h2>Categorias</h2>
-<div class="mos" id="mos"></div>
-<p class="mais" id="lm">Procura outra coisa? Toque e pergunte no WhatsApp.</p>
-<div class="chs" id="chs" role="group" aria-labelledby="lm"></div></div></section>
+<section><div class="w"><div class="ch"><h2 id="hc">Categorias</h2><div class="se"><button type="button" data-r="-1" aria-label="Categorias anteriores"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button><button type="button" data-r="1" aria-label="Próximas categorias"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button></div></div>
+<div class="fil" id="fil" role="group" aria-labelledby="hc"></div></div></section>
 
 <style>
 .cab{display:flex;gap:14px 24px;align-items:end;justify-content:space-between;flex-wrap:wrap}
 .cab p{color:var(--tx);margin-top:8px}
 .cab select{height:44px;border:0;border-radius:99px;background:var(--f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2311181f' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m1.500 1.500 4.500 4.500 4.500-4.500'/%3E%3C/svg%3E") calc(100% - 18px) 50% no-repeat;padding:0 42px 0 18px;font-size:16px;font-weight:500;-webkit-appearance:none;appearance:none}
-.fil{margin-top:20px}.fil button[aria-pressed=true]{background:var(--ink);color:#fff}
 .gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
 .gr li{border:1px solid var(--l);border-radius:var(--r);padding:8px 8px 18px;background:#fff;box-shadow:0 1px 3px #11181f0a}
 .gr li>b,.gr h3{display:block;margin-inline:10px}
@@ -108,7 +104,6 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 <section id="produtos"><div class="w">
 <div class="cab"><div><h2 id="tit">Produtos</h2><p id="cont" aria-live="polite"></p></div>
 <select id="ord" aria-label="Ordenar produtos"><option value="">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome, A a Z</option></select></div>
-<div class="fil" id="fil"></div>
 <ul class="gr" id="gr"></ul><div class="vz" id="vz" hidden></div>
 </div></section>
 
@@ -208,21 +203,23 @@ const guarda=()=>{try{localStorage.setItem(K,JSON.stringify({car:S.car,v:S.v}))}
 const qt=(id,n)=>`<div class="qt"><button type="button" data-m="${id}" aria-label="Tirar um">−</button><span>${n}</span><button type="button" data-a="${id}" aria-label="Adicionar mais um">+</button></div>`;
 const itens=()=>P.filter(p=>S.car[p[0]]>0);
 
-$('mos').innerHTML=C.map((c,i)=>`<button type="button" data-c="${i}"><b>${c[0]}</b></button>`).join('');
-$('chs').innerHTML=MAIS.map(c=>`<a target="_blank" rel="noopener" href="${wa(0,`Oi! Vi o site da DNS Variedades e quero ver as opções de ${c}.`)}">${c}</a>`).join('');
+// Categorias sem lista própria nesta prévia: mostram os produtos que combinam, ou o convite para perguntar.
+const EXTRA={Copos:['copo1200','copo950'],Câmeras:['camprint','camagua'],Ventilador:['ventilador'],Ferramentas:['parafusadeira']};
+const NC=[...C.map(c=>c[0]),...MAIS];
+$('fil').innerHTML=['Todos',...NC].map((n,i)=>`<button type="button" data-c="${i-1}">${n}</button>`).join('');
 $('vend').innerHTML=V.map((v,i)=>`<li><a target="_blank" rel="noopener" href="${wa(i,`Oi, ${v[0]}! Vim pelo site da DNS Variedades.`)}"><i aria-hidden="true">${v[0][0]}</i><span><b>${v[0]}</b><small>${v[2]}</small></span><em>Chamar</em></a></li>`).join('');
 $('vs').innerHTML=V.map((v,i)=>`<label><input type="radio" name="vd" value="${i}">${v[0]}</label>`).join('');
 
 function grade(){
   const q=nm(S.q.trim()).split(/\s+/).filter(Boolean);
-  let L=P.filter(p=>(S.cat<0||p[3]===S.cat)&&q.every(t=>nm(p[1]+' '+C[p[3]][0]).includes(t)));
+  let L=P.filter(p=>(S.cat<0||p[3]===S.cat||(EXTRA[NC[S.cat]]||[]).includes(p[0]))&&q.every(t=>nm(p[1]+' '+C[p[3]][0]).includes(t)));
   if(S.o==='menor')L.sort((a,b)=>a[2]-b[2]);if(S.o==='maior')L.sort((a,b)=>b[2]-a[2]);if(S.o==='nome')L.sort((a,b)=>a[1].localeCompare(b[1],'pt'));
-  $('tit').textContent=S.cat<0?'Produtos':C[S.cat][0];
+  $('tit').textContent=S.cat<0?'Produtos':NC[S.cat];
   $('cont').textContent=`${L.length} ${L.length===1?'produto':'produtos'} nesta prévia, preço por unidade`;
-  $('fil').innerHTML=['Todos',...C.map(c=>c[0])].map((n,i)=>`<button type="button" data-c="${i-1}" aria-pressed="${S.cat===i-1}">${n}</button>`).join('');
+  document.querySelectorAll('#fil button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===S.cat));
   $('gr').innerHTML=L.map(p=>{const n=S.car[p[0]]|0;return`<li><div class="ft"><img loading="lazy" src="f/${p[0]}.jpg" alt="${p[1]}"><div class="ac" data-q="${p[0]}">${acao(p[0],n)}</div></div><b>${R(p[2])}</b><h3>${p[1]}</h3></li>`}).join('');
-  $('vz').hidden=L.length>0;
-  if(!L.length){$('vz').textContent='Nenhum produto com essa busca nesta prévia. ';const a=document.createElement('a');a.href=wa(0,`Oi! Vocês têm ${S.q}?`);a.target='_blank';a.rel='noopener';a.textContent='Perguntar no WhatsApp';$('vz').append(a)}
+  $('vz').hidden=L.length>0;$('cont').hidden=!L.length;
+  if(!L.length){const so=S.cat>=0&&!q.length;$('vz').textContent=so?`${NC[S.cat]} tem na loja, mas ainda não entrou nesta prévia. `:'Nenhum produto com essa busca nesta prévia. ';const a=document.createElement('a');a.href=wa(0,so?`Oi! Vi o site da DNS Variedades e quero ver as opções de ${NC[S.cat]}.`:`Oi! Vocês têm ${S.q}?`);a.target='_blank';a.rel='noopener';a.textContent='Perguntar no WhatsApp';$('vz').append(a)}
 }
 const acao=(id,n)=>n?qt(id,n):`<button class="ad" type="button" data-a="${id}" aria-label="Adicionar ${P.find(p=>p[0]===id)[1]}">${MAISI}</button>`;
 const soma=()=>itens().reduce((s,p)=>s+p[2]*S.car[p[0]],0);
@@ -244,8 +241,16 @@ function muda(id,d){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.a)muda(b.dataset.a,1);else if(b.dataset.m)muda(b.dataset.m,-1);
-  else if(b.dataset.c){S.cat=+b.dataset.c;if(b.closest('#mos')){S.q='';$('busca').value='';$('produtos').scrollIntoView()}const x=$('fil').scrollLeft;grade();$('fil').scrollLeft=x;if(!b.isConnected)$('fil').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+  else if(b.dataset.c){S.cat=+b.dataset.c;S.q='';$('busca').value='';grade();b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
+  else if(b.dataset.r)$('fil').scrollBy({left:+b.dataset.r*$('fil').clientWidth*.6,behavior:'smooth'});
 });
+{ // arrastar com o mouse; no toque a rolagem é a do próprio celular
+  const f=$('fil');let x0=null,s0=0,mv=false;
+  f.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){x0=e.clientX;s0=f.scrollLeft;mv=false}});
+  addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>5){mv=true;f.classList.add('ar')}if(mv)f.scrollLeft=s0-d});
+  addEventListener('pointerup',()=>{x0=null;f.classList.remove('ar')});
+  f.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true);
+}
 $('busca').addEventListener('input',e=>{S.q=e.target.value;S.cat=-1;grade()});
 $('busca').addEventListener('keydown',e=>{if(e.key==='Enter'){$('produtos').scrollIntoView();e.target.blur()}});
 $('ord').addEventListener('change',e=>{S.o=e.target.value;grade()});
