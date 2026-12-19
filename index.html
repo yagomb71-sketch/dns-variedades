@@ -8,7 +8,7 @@
 /* Azul da camiseta do mascote como única cor de ação; a cor restante vem das fotos dos produtos. */
 :root{color-scheme:light;--az:#1173b8;--azs:#0c5c95;--ink:#11181f;--tx:#5a6671;--f:#f4f5f7;--l:#e6e9ec;--r:24px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px}@media(max-width:760px){html{scroll-padding-top:104px}}
+html{scroll-behavior:smooth;scroll-padding-top:88px}@media(max-width:760px){html{scroll-padding-top:142px}}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}small{font-size:inherit}
 h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
@@ -68,16 +68,15 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 </div></section>
 
 <style>
-.ch{display:flex;justify-content:space-between;align-items:end}.se{display:none;gap:8px}
-.se button{width:44px;height:44px;border:0;border-radius:50%;background:var(--f);display:grid;place-items:center}.se button:hover{background:var(--l)}
-@media(hover:hover) and (pointer:fine){.se{display:flex}}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.vt{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#e3f1fb;color:var(--azs);font-weight:600;transition:background .15s}.vt:hover{background:#d0e7f8}
 .fil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px calc(50% - 50vw) 0;padding:4px max(16px,50vw - 640px) 6px;cursor:grab;user-select:none;-webkit-user-select:none}
 .fil::-webkit-scrollbar{display:none}.fil.ar{cursor:grabbing}.fil.ar button{pointer-events:none}
 .fil button{flex:none;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--f);font-weight:500;transition:background .15s,color .15s}
 .fil button:hover{background:var(--l)}.fil button[aria-pressed=true]{background:var(--ink);color:#fff}
 #produtos{padding-top:clamp(32px,4vw,48px)}
 </style>
-<section><div class="w"><div class="ch"><h2 id="hc">Categorias</h2><div class="se"><button type="button" data-r="-1" aria-label="Categorias anteriores"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button><button type="button" data-r="1" aria-label="Próximas categorias"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button></div></div>
+<section><div class="w"><div class="ch"><h2 id="hc">Categorias</h2><button class="vt" id="vt" type="button" aria-haspopup="dialog">Ver todas</button></div>
 <div class="fil" id="fil" role="group" aria-labelledby="hc"></div></div></section>
 
 <style>
@@ -164,6 +163,16 @@ fieldset{border:0;padding:0;margin:14px 0}legend{padding:0;color:var(--tx);margi
 .b2{min-height:48px;border:0;border-radius:99px;background:var(--f);font-weight:600;font-size:15px;display:grid;place-items:center;text-align:center;text-decoration:none;padding:0 10px}.b2:hover{background:var(--l)}
 </style>
 <div class="bar" id="bar" hidden><span><span id="qbar"></span><b id="tbar"></b></span><button class="bt" id="abre2" type="button">Ver pedido</button></div>
+<style>
+#dcat{height:auto;max-height:calc(100dvh - 24px)}.lc{overflow-y:auto;overscroll-behavior:contain;padding:8px 24px calc(28px + env(safe-area-inset-bottom))}
+.gc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gc button{min-height:54px;padding:8px 18px;border:0;border-radius:18px;background:var(--f);text-align:left;font-weight:600;line-height:1.2;transition:background .15s}
+.gc button:hover{background:var(--l)}.gc button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gc.ap button:not([aria-pressed=true]){background:none;box-shadow:inset 0 0 0 1px var(--l);color:var(--tx);font-weight:500}.gc.ap button:not([aria-pressed=true]):hover{background:var(--f)}
+.lc h3{font-size:17px;font-weight:600;letter-spacing:-.02em;margin-top:26px}.lc p{color:var(--tx);font-size:15px;margin:2px 0 12px}
+@media(max-width:640px){#dcat{height:auto;max-height:88dvh}}
+</style>
+<dialog id="dcat" aria-labelledby="dct"><div class="dh"><h2 id="dct">Categorias</h2><button class="x" id="fcat" type="button" aria-label="Fechar categorias">×</button></div><div class="lc" id="lc"></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Seu pedido</h2><button class="x" id="fecha" type="button" aria-label="Fechar pedido">×</button></div>
 <ul class="li" id="li"></ul>
 <div class="df" id="df"><div class="to"><span>Total</span><b id="tot"></b></div>
@@ -206,7 +215,12 @@ const itens=()=>P.filter(p=>S.car[p[0]]>0);
 // Categorias sem lista própria nesta prévia: mostram os produtos que combinam, ou o convite para perguntar.
 const EXTRA={Copos:['copo1200','copo950'],Câmeras:['camprint','camagua'],Ventilador:['ventilador'],Ferramentas:['parafusadeira']};
 const NC=[...C.map(c=>c[0]),...MAIS];
-$('fil').innerHTML=['Todos',...NC].map((n,i)=>`<button type="button" data-c="${i-1}">${n}</button>`).join('');
+const TEM=i=>i<C.length||!!EXTRA[NC[i]],ORD=(a,b)=>NC[a].localeCompare(NC[b],'pt');
+const bot=i=>`<button type="button" data-c="${i}" aria-pressed="${S.cat===i}">${i<0?'Todos':NC[i]}</button>`;
+// Fileira: Todos, a escolhida no painel (se não for principal) e as principais.
+let fila='';
+const fileira=()=>{const L=[-1,...(S.cat>=C.length?[S.cat]:[]),...C.keys()],k=L.join();if(k!==fila){fila=k;$('fil').innerHTML=L.map(bot).join('')}else document.querySelectorAll('#fil button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===S.cat))};
+const painel=()=>{const I=[...NC.keys()],A=I.filter(TEM),B=I.filter(i=>!TEM(i)).sort(ORD);$('lc').innerHTML=`<div class="gc">${[-1,...A].map(bot).join('')}</div><h3>Ainda fora desta prévia</h3><p>Escolha uma para perguntar no WhatsApp.</p><div class="gc ap">${B.map(bot).join('')}</div>`};
 $('vend').innerHTML=V.map((v,i)=>`<li><a target="_blank" rel="noopener" href="${wa(i,`Oi, ${v[0]}! Vim pelo site da DNS Variedades.`)}"><i aria-hidden="true">${v[0][0]}</i><span><b>${v[0]}</b><small>${v[2]}</small></span><em>Chamar</em></a></li>`).join('');
 $('vs').innerHTML=V.map((v,i)=>`<label><input type="radio" name="vd" value="${i}">${v[0]}</label>`).join('');
 
@@ -216,7 +230,7 @@ function grade(){
   if(S.o==='menor')L.sort((a,b)=>a[2]-b[2]);if(S.o==='maior')L.sort((a,b)=>b[2]-a[2]);if(S.o==='nome')L.sort((a,b)=>a[1].localeCompare(b[1],'pt'));
   $('tit').textContent=S.cat<0?'Produtos':NC[S.cat];
   $('cont').textContent=`${L.length} ${L.length===1?'produto':'produtos'} nesta prévia, preço por unidade`;
-  document.querySelectorAll('#fil button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===S.cat));
+  fileira();
   $('gr').innerHTML=L.map(p=>{const n=S.car[p[0]]|0;return`<li><div class="ft"><img loading="lazy" src="f/${p[0]}.jpg" alt="${p[1]}"><div class="ac" data-q="${p[0]}">${acao(p[0],n)}</div></div><b>${R(p[2])}</b><h3>${p[1]}</h3></li>`}).join('');
   $('vz').hidden=L.length>0;$('cont').hidden=!L.length;
   if(!L.length){const so=S.cat>=0&&!q.length;$('vz').textContent=so?`${NC[S.cat]} tem na loja, mas ainda não entrou nesta prévia. `:'Nenhum produto com essa busca nesta prévia. ';const a=document.createElement('a');a.href=wa(0,so?`Oi! Vi o site da DNS Variedades e quero ver as opções de ${NC[S.cat]}.`:`Oi! Vocês têm ${S.q}?`);a.target='_blank';a.rel='noopener';a.textContent='Perguntar no WhatsApp';$('vz').append(a)}
@@ -241,8 +255,11 @@ function muda(id,d){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.a)muda(b.dataset.a,1);else if(b.dataset.m)muda(b.dataset.m,-1);
-  else if(b.dataset.c){S.cat=+b.dataset.c;S.q='';$('busca').value='';grade();b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
-  else if(b.dataset.r)$('fil').scrollBy({left:+b.dataset.r*$('fil').clientWidth*.6,behavior:'smooth'});
+  else if(b.dataset.c){
+    const p=$('dcat').open;S.cat=+b.dataset.c;S.q='';$('busca').value='';if(p)$('dcat').close();grade();
+    const a=$('fil').querySelector('[aria-pressed=true]');$('fil').scrollTo({left:a.offsetLeft-$('fil').offsetLeft-($('fil').clientWidth-a.offsetWidth)/2,behavior:'smooth'});
+    if(p){a.focus({preventScroll:true});$('hc').scrollIntoView({behavior:'smooth'})}
+  }
 });
 { // arrastar com o mouse; no toque a rolagem é a do próprio celular
   const f=$('fil');let x0=null,s0=0,mv=false;
@@ -256,6 +273,9 @@ $('busca').addEventListener('keydown',e=>{if(e.key==='Enter'){$('produtos').scro
 $('ord').addEventListener('change',e=>{S.o=e.target.value;grade()});
 $('vs').addEventListener('change',e=>{S.v=+e.target.value;pedido()});
 for(const i of['abre','abre2'])$(i).addEventListener('click',()=>$('dlg').showModal());
+$('vt').addEventListener('click',()=>{painel();$('dcat').showModal();$('lc').scrollTop=0});
+$('fcat').addEventListener('click',()=>$('dcat').close());
+$('dcat').addEventListener('click',e=>{if(e.target===$('dcat'))$('dcat').close()});
 $('fecha').addEventListener('click',()=>$('dlg').close());
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
