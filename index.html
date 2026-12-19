@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNS Variedades</title>
+<meta name="description" content="Proposta de redesign da DNS Variedades: catálogo de atacado com pedido pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Azul da camiseta do mascote como única cor de ação; a cor restante vem das fotos dos produtos. */
+:root{color-scheme:light;--az:#1173b8;--azs:#0c5c95;--ink:#11181f;--tx:#5a6671;--f:#f4f5f7;--l:#e6e9ec;--r:24px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}@media(max-width:760px){html{scroll-padding-top:104px}}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}small{font-size:inherit}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px)}
+.w{width:min(1280px,100% - 32px);margin-inline:auto}section{padding-top:clamp(52px,7vw,88px)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--az);outline-offset:3px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:var(--az);color:#fff;font-weight:600;text-decoration:none;transition:background .15s}
+.bt:hover{background:var(--azs)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:#ffffffe0;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6)}
+.top .w{display:grid;grid-template-columns:1fr minmax(0,480px) 1fr;gap:10px 20px;align-items:center;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.03em;justify-self:start}
+.logo i{width:40px;height:40px;border-radius:50%;background:var(--az) url(f/mascote.webp) 50% 10%/106% no-repeat;flex:none}
+.bu{position:relative}.bu svg{position:absolute;left:17px;top:14px;pointer-events:none}
+.bu input{width:100%;height:48px;border:0;border-radius:99px;background:var(--f);padding:0 18px 0 46px;font-size:16px;-webkit-appearance:none}
+.bu input::placeholder{color:var(--tx)}
+.ped{justify-self:end;height:44px;border:0;border-radius:99px;background:var(--f);font-weight:600;padding:0 8px 0 18px;display:flex;align-items:center;gap:10px;transition:background .2s}
+.ped span{min-width:28px;height:28px;border-radius:99px;background:#fff;display:grid;place-items:center;font-size:14px;padding:0 6px;font-variant-numeric:tabular-nums}
+.ped.tem span{background:var(--az);color:#fff}
+@media(max-width:760px){.top .w{grid-template-columns:1fr auto}.bu{grid-row:2;grid-column:1/-1}}
+</style>
+<p style="background:#11181f;color:#fff;text-align:center;font-size:13px;padding:7px 16px">Prévia de proposta. Este não é o site oficial da loja.</p>
+<header class="top"><div class="w">
+<a class="logo" href="#inicio"><i></i>DNS Variedades</a>
+<label class="bu"><svg width="20" height="20" fill="none" stroke="#5a6671" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m13.5 13.5 4 4"/></svg><input id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto" autocomplete="off"></label>
+<button class="ped" id="abre" type="button">Pedido <span id="qtop">0</span></button>
+</div></header>
+
+<style>
+.hero{padding-top:4px}
+.pn{position:relative;background:var(--az);color:#fff;border-radius:clamp(26px,3vw,40px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+.tx{align-self:center;padding:clamp(28px,5vw,72px)}
+.hero h1{font-size:clamp(40px,5.7vw,76px);line-height:.98;letter-spacing:-.05em}
+.hero p{font-size:clamp(17px,1.5vw,19px);max-width:34ch;margin:20px 0 30px}
+.hero .bt{background:#fff;color:var(--ink)}.hero .bt:hover{background:#e3f1fb}
+.cena{position:relative;height:clamp(330px,43vw,560px)}
+.cena::before{content:"";position:absolute;width:min(92%,540px);aspect-ratio:1;border-radius:50%;background:#3f9ad9;left:50%;bottom:-16%;transform:translateX(-50%)}
+.mas{position:absolute;bottom:0;left:50%;height:94%;width:auto;max-width:none;transform:translateX(-50%);display:block}
+.of{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);padding:7px 18px 7px 7px;border-radius:20px;text-decoration:none;font-size:14px;line-height:1.3;box-shadow:0 12px 32px #0629408c}
+.of img{width:60px;height:60px;object-fit:cover;border-radius:13px}.of b{display:block;font-size:19px;letter-spacing:-.03em}
+.o1{left:0;bottom:13%}.o2{right:3%;top:52%}
+@media(max-width:760px){.pn{grid-template-columns:minmax(0,1fr)}.tx{padding:34px 24px 6px}.hero p{margin:14px 0 22px}.cena{height:min(88vw,420px)}.of{font-size:13px;padding:5px 13px 5px 5px;gap:9px;border-radius:16px}.of img{width:46px;height:46px;border-radius:11px}.of b{font-size:17px}.o1{left:12px;bottom:12px}.o2{right:12px;top:auto;bottom:12px}}
+</style>
+<main id="inicio">
+<section class="hero"><div class="w pn">
+<div class="tx"><h1>Preço de atacado em 723 produtos</h1>
+<p>Escolha os itens, monte o pedido e envie a lista pronta para a vendedora no WhatsApp.</p>
+<a class="bt" href="#produtos">Ver produtos</a></div>
+<div class="cena"><img class="mas" src="f/mascote.webp" alt="Mascote da DNS Variedades, um menino sorrindo de boné" width="980" height="1072">
+<a class="of o1" href="#produtos"><img src="f/copo1200.jpg" alt=""><span>Copo térmico<b>R$ 40</b></span></a>
+<a class="of o2" href="#produtos"><img src="f/inova6709.jpg" alt=""><span>Fone sem fio<b>R$ 40</b></span></a></div>
+</div></section>
+
+<style>
+.mos{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mos button{border:0;padding:22px 24px;min-height:88px;border-radius:var(--r);background:var(--f);text-align:left;transition:background .15s,color .15s}
+.mos b{font-size:clamp(18px,1.9vw,24px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.mos button:hover,.mos button:active{background:var(--az);color:#fff}
+@media(max-width:760px){.mos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mos button{padding:16px 18px;min-height:72px;border-radius:20px}}
+.mais{margin-top:30px;color:var(--tx)}
+.chs,.fil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px calc(50% - 50vw) 0;padding:4px max(16px,50vw - 640px) 6px}
+.chs a,.fil button{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:0;border-radius:99px;background:var(--f);text-decoration:none;font-weight:500;transition:background .15s}
+.chs a:hover,.fil button:hover{background:var(--l)}
+</style>
+<section><div class="w"><h2>Categorias</h2>
+<div class="mos" id="mos"></div>
+<p class="mais" id="lm">Procura outra coisa? Toque e pergunte no WhatsApp.</p>
+<div class="chs" id="chs" role="group" aria-labelledby="lm"></div></div></section>
+
+<style>
+.cab{display:flex;gap:14px 24px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.cab p{color:var(--tx);margin-top:8px}
+.cab select{height:44px;border:0;border-radius:99px;background:var(--f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2311181f' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m1.500 1.500 4.500 4.500 4.500-4.500'/%3E%3C/svg%3E") calc(100% - 18px) 50% no-repeat;padding:0 42px 0 18px;font-size:16px;font-weight:500;-webkit-appearance:none;appearance:none}
+.fil{margin-top:20px}.fil button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.gr li{border:1px solid var(--l);border-radius:var(--r);padding:8px 8px 18px;background:#fff;box-shadow:0 1px 3px #11181f0a}
+.gr li>b,.gr h3{display:block;margin-inline:10px}
+.ft{position:relative;margin-bottom:14px;--i:17px}
+.ft img{width:100%;aspect-ratio:8/7;object-fit:cover;display:block;border-radius:var(--i);background:var(--f)}
+.ac{position:absolute;right:10px;bottom:10px}
+.ad{width:46px;height:46px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 12px #11181f38;transition:background .15s,color .15s}
+.ad:hover{background:var(--az);color:#fff}
+.gr li>b{font-size:20px;font-weight:600;letter-spacing:-.03em;line-height:1.2}
+.gr h3{font-size:15px;font-weight:400;line-height:1.4;color:var(--tx);margin-top:3px}
+.qt{display:grid;grid-template-columns:46px 1fr 46px;width:134px;align-items:center;background:var(--az);color:#fff;border-radius:99px;height:46px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;animation:ab .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes ab{from{clip-path:inset(0 0 0 88px round 99px)}to{clip-path:inset(0 round 99px)}}
+.qt button{height:46px;border:0;background:none;color:inherit;font-size:21px;line-height:1;border-radius:99px}.qt button:hover{background:var(--azs)}
+.vz{background:var(--f);border-radius:var(--r);padding:32px;margin-top:20px}.vz a{font-weight:600;color:var(--az)}
+@media(max-width:1000px){.gr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ac{right:6px;bottom:6px}.gr li{padding:6px 6px 14px;border-radius:20px}.gr li>b,.gr h3{margin-inline:8px}.ft{--i:15px}}
+</style>
+<section id="produtos"><div class="w">
+<div class="cab"><div><h2 id="tit">Produtos</h2><p id="cont" aria-live="polite"></p></div>
+<select id="ord" aria-label="Ordenar produtos"><option value="">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome, A a Z</option></select></div>
+<div class="fil" id="fil"></div>
+<ul class="gr" id="gr"></ul><div class="vz" id="vz" hidden></div>
+</div></section>
+
+<style>
+.como{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);background:var(--f);border-radius:clamp(26px,3vw,40px);padding:clamp(28px,5vw,72px);align-items:center}
+.como ol{margin-top:28px;display:grid;gap:22px;counter-reset:p}
+.como li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:0 16px;color:var(--tx)}
+.como li::before{content:counter(p);width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);font-weight:600;display:grid;place-items:center;grid-row:span 2}
+.como li b{color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.02em}
+.ze{justify-self:center;width:min(380px,100%)}
+.ze p{background:#d9f7cf;border-radius:22px 22px 6px 22px;padding:16px 20px;font-size:15px;line-height:1.55;margin-left:24px}
+.ze p+p{background:#fff;border-radius:22px 22px 22px 6px;margin:10px 60px 0 0}
+.ze small{display:block;color:var(--tx);font-size:13px;margin-top:12px;text-align:right}
+@media(max-width:860px){.como{grid-template-columns:minmax(0,1fr)}}
+.ven{padding:clamp(52px,7vw,88px) 0 36px}
+.ven ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 clamp(44px,6vw,72px)}
+.ven li a{display:flex;align-items:center;gap:14px;border:1px solid var(--l);border-radius:var(--r);padding:18px;text-decoration:none;transition:border-color .15s}
+.ven li a:hover{border-color:var(--az)}
+.ven i{width:48px;height:48px;border-radius:50%;background:#d8ecfa;color:var(--azs);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:19px;flex:none}
+.ven li b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3}.ven li small{color:var(--tx);font-size:15px}.ven em{margin-left:auto;font-style:normal;font-weight:600;color:var(--az)}
+.inf{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;border-top:1px solid var(--l);padding-top:28px;font-size:15px;color:var(--tx)}
+.inf h3{font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink)}.inf a{display:inline-block;padding:6px 0;color:var(--az);font-weight:500}
+.nota{margin-top:26px;font-size:13px;color:var(--tx);max-width:80ch}
+@media(max-width:860px){.ven ul,.inf{grid-template-columns:minmax(0,1fr)}.ven ul{gap:10px}}
+</style>
+<section><div class="w como"><div><h2>Como comprar</h2><ol>
+<li><b>Monte o pedido</b><span>Adicione os produtos e acerte as quantidades.</span></li>
+<li><b>Escolha a vendedora</b><span>O WhatsApp abre com a lista e o total já escritos.</span></li>
+<li><b>Combine o pagamento</b><span>Pix ou dinheiro. Estoque e entrega são confirmados na conversa.</span></li></ol></div>
+<div class="ze"><p>Oi, Geovanna! Quero fazer este pedido:<br><br>10x Copo térmico 1200 ml = R$&nbsp;400,00<br>5x Fone sem fio Inova 6709 = R$&nbsp;200,00<br><br><b>Total: R$ 600,00</b></p><small>Exemplo da mensagem que a vendedora recebe</small></div></div></section>
+</main>
+<footer class="ven"><div class="w"><h2>Fale com uma vendedora</h2><ul id="vend"></ul>
+<div class="inf"><div><h3>Loja</h3><p>Avenida Honestino Guimarães, Quadra 75, Lote 03, Setor Campinas, Goiânia, GO</p><a href="https://www.google.com/maps/search/?api=1&query=Avenida+Honestino+Guimar%C3%A3es+Quadra+75+Lote+03+Setor+Campinas+Goi%C3%A2nia" target="_blank" rel="noopener">Abrir no mapa</a></div>
+<div><h3>Pagamento</h3><p>Pix e dinheiro</p></div><div><h3>CNPJ</h3><p>13.436.529/0001-02</p></div></div>
+<p class="nota">Proposta de redesign, ainda não é o site oficial. Esta prévia traz uma seleção do catálogo, com preços copiados da loja atual em 19/12/2026 e fotos originais da loja com ajuste de luz e nitidez.</p></div></footer>
+
+<style>
+.bar{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;width:min(440px,100% - 24px);margin:0 auto 14px;background:var(--ink);color:#fff;border-radius:99px;padding:7px 7px 7px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 14px 40px #11181f4d;animation:so .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes so{from{translate:0 80px}}
+.bar span span{color:#b9c3cc;margin-right:10px}.bar b{font-size:18px;font-weight:600;letter-spacing:-.02em}.bar .bt{min-height:48px;background:#fff;color:var(--ink)}.bar .bt:hover{background:#e3f1fb}
+dialog{border:0;padding:0;margin:12px 12px 12px auto;width:min(440px,100% - 24px);height:calc(100dvh - 24px);max-height:none;max-width:none;color:var(--ink);background:#fff;border-radius:28px;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:en .3s cubic-bezier(.2,.8,.2,1)}@keyframes en{from{translate:40px 0;opacity:0}}
+dialog::backdrop{background:#11181f66;backdrop-filter:blur(3px)}
+@media(max-width:640px){dialog{margin:auto 0 0;width:100%;height:92dvh;border-radius:28px 28px 0 0}@keyframes en{from{translate:0 60px;opacity:0}}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 8px 24px}.dh h2{font-size:26px}
+.x{width:44px;height:44px;border:0;background:var(--f);border-radius:50%;font-size:24px;line-height:1}
+.li{flex:1;overflow-y:auto;padding:0 24px}.vaz{padding:20px 0;color:var(--tx)}
+.li li{display:grid;grid-template-columns:84px 1fr;gap:6px 16px;padding:14px 0}
+.li img{width:84px;height:84px;object-fit:cover;border-radius:18px;grid-row:span 2}.li li>b{line-height:1.35;font-weight:500;font-size:15px;align-self:end}
+.li .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.li .qt{width:124px;height:44px;grid-template-columns:44px 1fr 44px;background:var(--f);color:var(--ink);animation:none}.li .qt button{height:44px}.li .qt button:hover{background:var(--l)}
+.df{padding:18px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--l)}
+.to{display:flex;justify-content:space-between;align-items:baseline;color:var(--tx)}.to b{font-size:30px;font-weight:600;letter-spacing:-.04em;color:var(--ink)}
+fieldset{border:0;padding:0;margin:14px 0}legend{padding:0;color:var(--tx);margin-bottom:8px}.vs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--f);border-radius:99px;padding:4px}
+.vs label{position:relative;height:44px;display:grid;place-items:center;border-radius:99px;font-weight:500}.vs input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.vs label:has(:checked){background:#fff;box-shadow:0 1px 6px #11181f24;font-weight:600}.vs label:has(:focus-visible){outline:2px solid var(--az)}
+.df .bt{width:100%;min-height:56px}.cp{width:100%;height:44px;border:0;background:none;font-weight:500;color:var(--tx);margin-top:4px}.cp:hover{color:var(--ink)}
+</style>
+<div class="bar" id="bar" hidden><span><span id="qbar"></span><b id="tbar"></b></span><button class="bt" id="abre2" type="button">Ver pedido</button></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Seu pedido</h2><button class="x" id="fecha" type="button" aria-label="Fechar pedido">×</button></div>
+<ul class="li" id="li"></ul>
+<div class="df" id="df"><div class="to"><span>Total</span><b id="tot"></b></div>
+<fieldset><legend>Enviar para</legend><div class="vs" id="vs"></div></fieldset>
+<a class="bt" id="env" target="_blank" rel="noopener" href="#">Enviar no WhatsApp</a>
+<button class="cp" id="cp" type="button">Copiar lista do pedido</button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const V=[['Geovanna','62981849032','(62) 98184-9032'],['Brunna','62982253100','(62) 98225-3100'],['Nancy','62994451765','(62) 99445-1765']];
+// [categoria, total na loja]
+const C=[['Brinquedos',127],['Garrafas',93],['Utilidades',41],['Fones de ouvido',27],['Caixa de som',21],['Lanternas',10]];
+const MAIS=['Copos','Cabos','Carregadores','Pelúcia','Calculadoras','Ring light','Ferramentas','Câmeras','Relógios','Balança digital','Pilhas','Facas','Power bank','Palheta de carro','Suportes','Teclados','Pen drive','Mouse','Máquina de cabelo','Ventilador','Utensílios para casa','Chaveiro','Microfones','Perfumes','Brasil'];
+// [foto, nome, preço, índice da categoria]. A foto é o id: não renomear.
+const P=[
+['copo1200','Copo térmico 1200 ml, tampa fechada e canudo inox',40,1],['drone','Drone dobrável com câmera Inova 12619',145,0],['inova12180','Caixa de som sem fio Inova 12180',75,4],['liquid','Mini liquidificador portátil',24,2],
+['inova6709','Fone de ouvido sem fio Inova 6709',40,3],['cachorro','Cachorro musical',85,0],['bmax8550','Lanterna LED B-Max 8550',105,5],['infantil','Garrafa infantil 550 ml Cartoon',40,1],
+['parafusadeira','Parafusadeira 48V com bateria',140,2],['camprint','Câmera infantil que imprime 12607',130,0],['rad132','Caixa de som Basike RGB IPX7 80W RAD132',300,4],['gobottle','Garrafa térmica 500 ml Go Bottle',35,1],
+['headset','Headset gamer B-Max BM218',50,3],['ventilador','Mini ventilador Air Cooler Fan',50,2],['farol807','Lanterna de cabeça e farol para bike 807',38,5],['copo950','Copo 950 ml estampado',40,1],
+['inova13080','Fone de ouvido Inova 13080',55,3],['camagua','Câmera infantil à prova d’água 12840',100,0],['ovos','Cozedor de ovos',30,2],['gts1373','Caixa de som GTS-1373',22,4],
+['bolsa3','Bolsa F1189, 3 peças',40,2],['fon167','Fone de ouvido sem fio Basike FON167',175,3],['elite','Lanterna recarregável Elite RJ-638',20,5],['bolsaterm','Bolsa térmica B557',35,2],
+['ka8000','Caixa de som smart RGB Kapbom KA-8000',85,4],['secador','Secador de cabelo Inova 1600W',140,2],['ka791','Fone Bluetooth gamer Kapbom KA-791',65,3],['luatek','Lanterna Luatek 8933',20,5],
+['organizador','Organizador de geladeira',34,2],['massageador','Massageador pistola',35,2],['bolsaorg','Bolsa organizadora B556',15,2],['ka9003','Fone Bluetooth Kapbom KA-9003',60,3],
+['extensao','Extensão Starmega',24,2],['aparador','Aparador de pelos FM-C97',10,2]];
+const MAISI='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>';
+const R=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const wa=(v,t)=>`https://wa.me/55${V[v][1]}?text=${encodeURIComponent(t)}`;
+let S={car:{},v:0,cat:-1,q:'',o:''};
+const K='dns-pedido-v1';
+try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.car){S.car=d.car;S.v=d.v|0}}catch{}
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify({car:S.car,v:S.v}))}catch{}};
+const qt=(id,n)=>`<div class="qt"><button type="button" data-m="${id}" aria-label="Tirar um">−</button><span>${n}</span><button type="button" data-a="${id}" aria-label="Adicionar mais um">+</button></div>`;
+const itens=()=>P.filter(p=>S.car[p[0]]>0);
+
+$('mos').innerHTML=C.map((c,i)=>`<button type="button" data-c="${i}"><b>${c[0]}</b></button>`).join('');
+$('chs').innerHTML=MAIS.map(c=>`<a target="_blank" rel="noopener" href="${wa(0,`Oi! Vi o site da DNS Variedades e quero ver as opções de ${c}.`)}">${c}</a>`).join('');
+$('vend').innerHTML=V.map((v,i)=>`<li><a target="_blank" rel="noopener" href="${wa(i,`Oi, ${v[0]}! Vim pelo site da DNS Variedades.`)}"><i aria-hidden="true">${v[0][0]}</i><span><b>${v[0]}</b><small>${v[2]}</small></span><em>Chamar</em></a></li>`).join('');
+$('vs').innerHTML=V.map((v,i)=>`<label><input type="radio" name="vd" value="${i}">${v[0]}</label>`).join('');
+
+function grade(){
+  const q=nm(S.q.trim()).split(/\s+/).filter(Boolean);
+  let L=P.filter(p=>(S.cat<0||p[3]===S.cat)&&q.every(t=>nm(p[1]+' '+C[p[3]][0]).includes(t)));
+  if(S.o==='menor')L.sort((a,b)=>a[2]-b[2]);if(S.o==='maior')L.sort((a,b)=>b[2]-a[2]);if(S.o==='nome')L.sort((a,b)=>a[1].localeCompare(b[1],'pt'));
+  $('tit').textContent=S.cat<0?'Produtos':C[S.cat][0];
+  $('cont').textContent=`${L.length} ${L.length===1?'produto':'produtos'} nesta prévia, preço por unidade`;
+  $('fil').innerHTML=['Todos',...C.map(c=>c[0])].map((n,i)=>`<button type="button" data-c="${i-1}" aria-pressed="${S.cat===i-1}">${n}</button>`).join('');
+  $('gr').innerHTML=L.map(p=>{const n=S.car[p[0]]|0;return`<li><div class="ft"><img loading="lazy" src="f/${p[0]}.jpg" alt="${p[1]}"><div class="ac" data-q="${p[0]}">${acao(p[0],n)}</div></div><b>${R(p[2])}</b><h3>${p[1]}</h3></li>`}).join('');
+  $('vz').hidden=L.length>0;
+  if(!L.length){$('vz').textContent='Nenhum produto com essa busca nesta prévia. ';const a=document.createElement('a');a.href=wa(0,`Oi! Vocês têm ${S.q}?`);a.target='_blank';a.rel='noopener';a.textContent='Perguntar no WhatsApp';$('vz').append(a)}
+}
+const acao=(id,n)=>n?qt(id,n):`<button class="ad" type="button" data-a="${id}" aria-label="Adicionar ${P.find(p=>p[0]===id)[1]}">${MAISI}</button>`;
+function texto(){const I=itens();return`Oi, ${V[S.v][0]}! Quero fazer este pedido:\n\n`+I.map(p=>`${S.car[p[0]]}x ${p[1]} (${R(p[2])} cada) = ${R(p[2]*S.car[p[0]])}`).join('\n')+`\n\nTotal: ${R(soma())}`}
+const soma=()=>itens().reduce((s,p)=>s+p[2]*S.car[p[0]],0);
+function pedido(){
+  const I=itens(),n=I.reduce((s,p)=>s+S.car[p[0]],0),t=R(soma());
+  $('qtop').textContent=n;$('abre').classList.toggle('tem',n>0);$('bar').hidden=!n;$('qbar').textContent=`${n} ${n===1?'item':'itens'}`;$('tbar').textContent=$('tot').textContent=t;
+  $('df').hidden=!n;
+  $('li').innerHTML=I.length?I.map(p=>`<li><img src="f/${p[0]}.jpg" alt=""><b>${p[1]}</b><div class="ln">${qt(p[0],S.car[p[0]])}<span>${R(p[2]*S.car[p[0]])}</span></div></li>`).join(''):'<p class="vaz">Seu pedido está vazio. Adicione produtos da lista para montar o pedido.</p>';
+  document.querySelectorAll('[name=vd]').forEach(r=>r.checked=+r.value===S.v);
+  $('env').href=wa(S.v,texto());guarda();
+}
+function muda(id,d){
+  const n=Math.max(0,(S.car[id]|0)+d);if(n)S.car[id]=n;else delete S.car[id];
+  const c=document.querySelector(`[data-q="${id}"]`),dentro=$('li').contains(document.activeElement);
+  if(c)c.innerHTML=acao(id,n);pedido();
+  const alvo=(dentro?$('li'):c)?.querySelector(`[data-${d>0?'a':'m'}="${id}"]`)||c?.querySelector('button');
+  if(dentro&&!n)$('fecha').focus();else alvo?.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a)muda(b.dataset.a,1);else if(b.dataset.m)muda(b.dataset.m,-1);
+  else if(b.dataset.c){S.cat=+b.dataset.c;if(b.closest('#mos')){S.q='';$('busca').value='';$('produtos').scrollIntoView()}const x=$('fil').scrollLeft;grade();$('fil').scrollLeft=x;if(!b.isConnected)$('fil').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+});
+$('busca').addEventListener('input',e=>{S.q=e.target.value;S.cat=-1;grade()});
+$('busca').addEventListener('keydown',e=>{if(e.key==='Enter'){$('produtos').scrollIntoView();e.target.blur()}});
+$('ord').addEventListener('change',e=>{S.o=e.target.value;grade()});
+$('vs').addEventListener('change',e=>{S.v=+e.target.value;pedido()});
+for(const i of['abre','abre2'])$(i).addEventListener('click',()=>$('dlg').showModal());
+$('fecha').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('cp').addEventListener('click',async()=>{let m='Lista copiada';try{await navigator.clipboard.writeText(texto())}catch{m='Não deu para copiar. Use o botão de envio.'}$('cp').textContent=m;setTimeout(()=>$('cp').textContent='Copiar lista do pedido',2200)});
+addEventListener('claude:export',e=>e.detail.setRows('#gr',P.map(p=>({Produto:p[1],Categoria:C[p[3]][0],Preço:R(p[2]),Quantidade:S.car[p[0]]|0}))));
+const inicia=d=>{if(d&&d.car)S={...S,...d};$('busca').value=S.q;$('ord').value=S.o;grade();pedido()};
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(inicia):inicia(h?.data);
+}
+</script>
+</body></html>
