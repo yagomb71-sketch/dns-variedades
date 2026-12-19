@@ -1,6 +1,6 @@
 # DNS Variedades (proposta de redesign)
 
-Prévia de um site de catálogo com pedido pelo WhatsApp. Não é o site oficial da loja.
+Prévia de um site de catálogo com pedido enviado como foto pelo WhatsApp. Não é o site oficial da loja.
 
 - HTML, CSS e JavaScript em um arquivo só: `index.html`
 - Fotos em `f/`, fonte em `fonts/`

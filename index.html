@@ -60,7 +60,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 <main id="inicio">
 <section class="hero"><div class="w pn">
 <div class="tx"><h1>Preço de atacado em 723 produtos</h1>
-<p>Escolha os itens, monte o pedido e envie a lista pronta para a vendedora no WhatsApp.</p>
+<p>Escolha os itens, monte o pedido e envie a foto dele para a vendedora no WhatsApp.</p>
 <a class="bt" href="#produtos">Ver produtos</a></div>
 <div class="cena"><img class="mas" src="f/mascote.webp" alt="Mascote da DNS Variedades, um menino sorrindo de boné" width="980" height="1072">
 <a class="of o1" href="#produtos"><img src="f/copo1200.jpg" alt=""><span>Copo térmico<b>R$ 40</b></span></a>
@@ -118,10 +118,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 .como li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:0 16px;color:var(--tx)}
 .como li::before{content:counter(p);width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);font-weight:600;display:grid;place-items:center;grid-row:span 2}
 .como li b{color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.02em}
-.ze{justify-self:center;width:min(380px,100%)}
-.ze p{background:#d9f7cf;border-radius:22px 22px 6px 22px;padding:16px 20px;font-size:15px;line-height:1.55;margin-left:24px}
-.ze p+p{background:#fff;border-radius:22px 22px 22px 6px;margin:10px 60px 0 0}
-.ze small{display:block;color:var(--tx);font-size:13px;margin-top:12px;text-align:right}
+.ze{margin:0;justify-self:center;width:min(400px,100%)}.ze img{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 14px 40px #11181f1f}.ze figcaption{color:var(--tx);font-size:13px;margin-top:12px;text-align:center}
 @media(max-width:860px){.como{grid-template-columns:minmax(0,1fr)}}
 .ven{padding:clamp(52px,7vw,88px) 0 36px}
 .ven ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 clamp(44px,6vw,72px)}
@@ -136,9 +133,9 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 </style>
 <section><div class="w como"><div><h2>Como comprar</h2><ol>
 <li><b>Monte o pedido</b><span>Adicione os produtos e acerte as quantidades.</span></li>
-<li><b>Escolha a vendedora</b><span>O WhatsApp abre com a lista e o total já escritos.</span></li>
+<li><b>Escolha a vendedora</b><span>O site gera uma foto do pedido, com os produtos e o total, para você mandar no WhatsApp.</span></li>
 <li><b>Combine o pagamento</b><span>Pix ou dinheiro. Estoque e entrega são confirmados na conversa.</span></li></ol></div>
-<div class="ze"><p>Oi, Geovanna! Quero fazer este pedido:<br><br>10x Copo térmico 1200 ml = R$&nbsp;400,00<br>5x Fone sem fio Inova 6709 = R$&nbsp;200,00<br><br><b>Total: R$ 600,00</b></p><small>Exemplo da mensagem que a vendedora recebe</small></div></div></section>
+<figure class="ze"><img src="f/exemplo.jpg" alt="Exemplo de foto do pedido, com dois produtos, quantidades e total" width="1080" height="882" loading="lazy"><figcaption>Exemplo da foto que a vendedora recebe</figcaption></figure></div></section>
 </main>
 <footer class="ven"><div class="w"><h2>Fale com uma vendedora</h2><ul id="vend"></ul>
 <div class="inf"><div><h3>Loja</h3><p>Avenida Honestino Guimarães, Quadra 75, Lote 03, Setor Campinas, Goiânia, GO</p><a href="https://www.google.com/maps/search/?api=1&query=Avenida+Honestino+Guimar%C3%A3es+Quadra+75+Lote+03+Setor+Campinas+Goi%C3%A2nia" target="_blank" rel="noopener">Abrir no mapa</a></div>
@@ -165,15 +162,22 @@ dialog::backdrop{background:#11181f66;backdrop-filter:blur(3px)}
 fieldset{border:0;padding:0;margin:14px 0}legend{padding:0;color:var(--tx);margin-bottom:8px}.vs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--f);border-radius:99px;padding:4px}
 .vs label{position:relative;height:44px;display:grid;place-items:center;border-radius:99px;font-weight:500}.vs input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .vs label:has(:checked){background:#fff;box-shadow:0 1px 6px #11181f24;font-weight:600}.vs label:has(:focus-visible){outline:2px solid var(--az)}
-.df .bt{width:100%;min-height:56px}.cp{width:100%;height:44px;border:0;background:none;font-weight:500;color:var(--tx);margin-top:4px}.cp:hover{color:var(--ink)}
+.df .bt{width:100%;min-height:56px}.df .bt:disabled{background:var(--l);color:var(--tx);cursor:default}
+.fo{flex:1;min-height:0;display:flex;flex-direction:column}.fp{flex:1;min-height:0;overflow-y:auto;background:var(--f);padding:18px 24px;color:var(--tx)}
+.fp img{display:block;width:min(100%,360px);margin:0 auto 14px;border-radius:16px;box-shadow:0 6px 24px #11181f1f}
+.dica{font-size:14px;line-height:1.45;color:var(--tx);margin:12px 0}.dois{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.b2{min-height:48px;border:0;border-radius:99px;background:var(--f);font-weight:600;font-size:15px;display:grid;place-items:center;text-align:center;text-decoration:none;padding:0 10px}.b2:hover{background:var(--l)}
 </style>
 <div class="bar" id="bar" hidden><span><span id="qbar"></span><b id="tbar"></b></span><button class="bt" id="abre2" type="button">Ver pedido</button></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Seu pedido</h2><button class="x" id="fecha" type="button" aria-label="Fechar pedido">×</button></div>
 <ul class="li" id="li"></ul>
 <div class="df" id="df"><div class="to"><span>Total</span><b id="tot"></b></div>
 <fieldset><legend>Enviar para</legend><div class="vs" id="vs"></div></fieldset>
-<a class="bt" id="env" target="_blank" rel="noopener" href="#">Enviar no WhatsApp</a>
-<button class="cp" id="cp" type="button">Copiar lista do pedido</button></div></dialog>
+<button class="bt" id="gera" type="button">Gerar foto do pedido</button></div>
+<div class="fo" id="fo" hidden><div class="fp" id="fp" aria-live="polite"></div>
+<div class="df"><button class="bt" id="env" type="button">Enviar foto</button>
+<p class="dica" id="dica"></p>
+<div class="dois"><a class="b2" id="conv" target="_blank" rel="noopener" href="#"></a><button class="b2" id="volta" type="button">Mudar pedido</button></div></div></div></dialog>
 
 <script>
 {
@@ -221,7 +225,6 @@ function grade(){
   if(!L.length){$('vz').textContent='Nenhum produto com essa busca nesta prévia. ';const a=document.createElement('a');a.href=wa(0,`Oi! Vocês têm ${S.q}?`);a.target='_blank';a.rel='noopener';a.textContent='Perguntar no WhatsApp';$('vz').append(a)}
 }
 const acao=(id,n)=>n?qt(id,n):`<button class="ad" type="button" data-a="${id}" aria-label="Adicionar ${P.find(p=>p[0]===id)[1]}">${MAISI}</button>`;
-function texto(){const I=itens();return`Oi, ${V[S.v][0]}! Quero fazer este pedido:\n\n`+I.map(p=>`${S.car[p[0]]}x ${p[1]} (${R(p[2])} cada) = ${R(p[2]*S.car[p[0]])}`).join('\n')+`\n\nTotal: ${R(soma())}`}
 const soma=()=>itens().reduce((s,p)=>s+p[2]*S.car[p[0]],0);
 function pedido(){
   const I=itens(),n=I.reduce((s,p)=>s+S.car[p[0]],0),t=R(soma());
@@ -229,7 +232,7 @@ function pedido(){
   $('df').hidden=!n;
   $('li').innerHTML=I.length?I.map(p=>`<li><img src="f/${p[0]}.jpg" alt=""><b>${p[1]}</b><div class="ln">${qt(p[0],S.car[p[0]])}<span>${R(p[2]*S.car[p[0]])}</span></div></li>`).join(''):'<p class="vaz">Seu pedido está vazio. Adicione produtos da lista para montar o pedido.</p>';
   document.querySelectorAll('[name=vd]').forEach(r=>r.checked=+r.value===S.v);
-  $('env').href=wa(S.v,texto());guarda();
+  guarda();
 }
 function muda(id,d){
   const n=Math.max(0,(S.car[id]|0)+d);if(n)S.car[id]=n;else delete S.car[id];
@@ -250,7 +253,59 @@ $('vs').addEventListener('change',e=>{S.v=+e.target.value;pedido()});
 for(const i of['abre','abre2'])$(i).addEventListener('click',()=>$('dlg').showModal());
 $('fecha').addEventListener('click',()=>$('dlg').close());
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-$('cp').addEventListener('click',async()=>{let m='Lista copiada';try{await navigator.clipboard.writeText(texto())}catch{m='Não deu para copiar. Use o botão de envio.'}$('cp').textContent=m;setTimeout(()=>$('cp').textContent='Copiar lista do pedido',2200)});
+
+/* Foto do pedido: até 8 produtos por imagem, para continuar legível depois que o WhatsApp comprime. */
+const POR=8;let fotos=[],vez=0;
+const carrega=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+function caixa(x,X,Y,W,H,R,cor){x.beginPath();x.roundRect(X,Y,W,H,R);x.fillStyle=cor;x.fill()}
+function linhas(x,t,w,max){const L=[];let l='';for(const p of t.split(' ')){const n=l?l+' '+p:p;if(x.measureText(n).width>w&&l){L.push(l);l=p}else l=n}L.push(l);if(L.length>max){L.length=max;L[max-1]=L[max-1].replace(/.{2}$/,'')+'…'}return L}
+async function desenha(I,pg,pgs,tot,un,vend){
+  const W=1080,AL=196,TOPO=250,c=document.createElement('canvas'),ult=pg===pgs-1;
+  c.width=W;c.height=TOPO+I.length*AL+(ult?240:96);
+  const x=c.getContext('2d'),fo=(p,t)=>x.font=`${p} ${t}px Onest, sans-serif`;
+  const [m,...im]=await Promise.all([carrega('f/mascote.webp'),...I.map(p=>carrega(`f/${p[0]}.jpg`))]);
+  x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#1173b8';x.fillRect(0,0,W,206);
+  x.save();x.beginPath();x.rect(0,0,W,206);x.clip();x.drawImage(m,W-266,12,226,247);x.restore();
+  x.fillStyle='#fff';x.textBaseline='alphabetic';fo(600,60);x.fillText('Pedido DNS Variedades',48,96);
+  fo(400,31);x.fillText(`Para ${vend}, ${new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',',' às')}${pgs>1?` (foto ${pg+1} de ${pgs})`:''}`,48,152);
+  I.forEach((p,k)=>{
+    const Y=TOPO+k*AL,q=S.car[p[0]],a=im[k];
+    x.save();x.beginPath();x.roundRect(48,Y,184,161,22);x.clip();x.drawImage(a,48,Y,184,161);x.restore();
+    x.strokeStyle='#e6e9ec';x.lineWidth=2;x.beginPath();x.roundRect(48,Y,184,161,22);x.stroke();
+    x.textAlign='right';x.fillStyle='#11181f';fo(600,40);const st=R(p[2]*q);x.fillText(st,W-48,Y+138);const lst=x.measureText(st).width;x.textAlign='left';
+    fo(500,33);x.fillStyle='#11181f';linhas(x,p[1],W-48-262,2).forEach((l,n)=>x.fillText(l,262,Y+34+n*42));
+    fo(600,34);const tq=`${q} un`,wq=x.measureText(tq).width+44;caixa(x,262,Y+98,wq,56,28,'#e3f1fb');x.fillStyle='#0c5c95';x.fillText(tq,284,Y+138);
+    fo(400,29);x.fillStyle='#5a6671';x.fillText(`x ${R(p[2])}`,262+wq+18,Y+137);
+  });
+  const B=TOPO+I.length*AL+6;
+  if(ult){caixa(x,48,B,W-96,136,32,'#11181f');x.fillStyle='#c5ced6';fo(500,34);x.fillText(`${un} ${un===1?'item':'itens'}`,88,B+81);x.textAlign='right';x.fillStyle='#fff';fo(600,62);x.fillText(R(tot),W-88,B+90);x.textAlign='left'}
+  x.fillStyle='#5a6671';fo(400,26);x.fillText(ult?'Preço, estoque e entrega sujeitos a confirmação.':'O pedido continua na próxima foto.',48,c.height-34);
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',.92));
+}
+const tela=f=>{$('fo').hidden=!f;$('li').hidden=f;$('df').hidden=f||!itens().length;$('dt').textContent=f?'Foto do pedido':'Seu pedido'};
+const podeEnviar=()=>{try{return!!navigator.canShare&&navigator.canShare({files:fotos})&&matchMedia('(pointer:coarse)').matches}catch{return false}};
+async function gera(){
+  const eu=++vez,I=itens(),v=V[S.v][0],tot=soma(),un=I.reduce((s,p)=>s+S.car[p[0]],0),pgs=Math.ceil(I.length/POR);
+  tela(true);$('fp').textContent='Montando a foto do pedido…';$('env').disabled=true;$('env').textContent='Enviar foto';$('dica').textContent='';
+  $('conv').textContent=`Conversa da ${v}`;$('conv').href=wa(S.v,`Oi, ${v}! Vou mandar a foto do meu pedido. São ${un} ${un===1?'item':'itens'}, total de ${R(tot)}.`);
+  try{
+    await Promise.all(['400 30px Onest','500 30px Onest','600 30px Onest'].map(f=>document.fonts.load(f)));
+    const B=[];for(let p=0;p<pgs;p++)B.push(await desenha(I.slice(p*POR,p*POR+POR),p,pgs,tot,un,v));
+    if(eu!==vez)return;
+    fotos=B.map((b,n)=>new File([b],`pedido-dns${pgs>1?'-'+(n+1):''}.jpg`,{type:'image/jpeg'}));
+    $('fp').replaceChildren(...fotos.map((f,n)=>{const i=new Image();i.alt=`Foto ${n+1} do pedido`;i.src=URL.createObjectURL(f);i.onload=()=>URL.revokeObjectURL(i.src);return i}));
+    const um=pgs===1,e=podeEnviar();$('env').disabled=false;
+    $('env').textContent=e?(um?'Enviar foto':'Enviar fotos'):(um?'Baixar foto':'Baixar fotos');
+    $('dica').textContent=e?`Toque em enviar, escolha o WhatsApp e depois a ${v}. Não tem o contato dela salvo? Escolha salvar a imagem, abra a conversa abaixo e anexe a foto.`:`Baixe ${um?'a foto':'as fotos'}, abra a conversa da ${v} abaixo e anexe.`;
+  }catch{if(eu===vez)$('fp').textContent='Não deu para montar a foto. Verifique a internet, toque em Mudar pedido e tente de novo.'}
+}
+$('gera').addEventListener('click',gera);
+$('volta').addEventListener('click',()=>{vez++;tela(false)});
+$('dlg').addEventListener('close',()=>{vez++;tela(false)});
+$('env').addEventListener('click',async()=>{
+  if(podeEnviar()){try{await navigator.share({files:fotos});return}catch(e){if(e.name==='AbortError')return}}
+  for(const f of fotos){const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),9000)}
+});
 addEventListener('claude:export',e=>e.detail.setRows('#gr',P.map(p=>({Produto:p[1],Categoria:C[p[3]][0],Preço:R(p[2]),Quantidade:S.car[p[0]]|0}))));
 const inicia=d=>{if(d&&d.car)S={...S,...d};$('busca').value=S.q;$('ord').value=S.o;grade();pedido()};
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(inicia):inicia(h?.data);
